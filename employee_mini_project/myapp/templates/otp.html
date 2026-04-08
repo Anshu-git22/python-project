@@ -1,0 +1,18 @@
+{% extends 'header.html' %}
+{% block content %}
+{% if msg %}
+    <b style="color: blue;">{{msg}}</b>
+{% endif %}
+<form name="verifyotp" method="POST" action="{% url 'verify-otp' %}">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <td>Otp</td>
+            <td><input type="text" name="otp"></td>
+        </tr>
+        <tr>
+            <td><input type="submit" value="Verify-OTP" class="bg-primary"></td>
+        </tr>
+    </table>
+</form>
+{% endblock %}

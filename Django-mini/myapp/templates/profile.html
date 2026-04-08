@@ -1,0 +1,43 @@
+{% extends 'header.html' %}
+{% block content %}
+{% if msg %}
+    <b style="color: blue;">{{msg}}</b>
+{% endif %}
+<form name="profile" method="POST" action="{% url 'profile' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <td>First name</td>
+            <td><input type="text" name="fname" value="{{user.fname}}"></td>
+        </tr>
+        <tr>
+            <td>last name</td>
+            <td><input type="text" name="lname" value="{{user.lname}}"></td>
+        </tr>
+        <tr>
+            <td>email</td>
+            <td><input type="text" name="email" readonly></td>
+        </tr>
+        <tr>
+            <td>mobile</td>
+            <td><input type="text" name="mobile" value="{{user.mobile}}"></td>
+        </tr>
+        <tr>
+            <td>Profile Picture</td>
+            <td><input type="file" name="profile_picture"></td>
+        </tr>
+        <tr>
+            <td>address</td>
+            <td><textarea rows="4" cols="22" name="address">{{user.address}}</textarea></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <img src="{{user.profile_picture.url}}" style="width: 100px; height:100px; border-radius:50%;">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center"><input type="submit" value="update" class="bg-primary"></td>
+        </tr>
+    </table>
+</form>
+{% endblock %}

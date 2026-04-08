@@ -1,0 +1,18 @@
+{% extends 'header.html' %}
+{% block content %}
+{% if msg %}<b style="color: blue;">{{msg}}</b>{% endif %}
+<form name="signup" method="POST" action="{% url 'signup' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <table>
+        <tr><td>First name</td><td><input type="text" name="fname"></td></tr>
+        <tr><td>Employee name</td><td><input type="text" name="ename"></td></tr>
+        <tr><td>Email</td><td><input type="text" name="email"></td></tr>
+        <tr><td>Mobile</td><td><input type="text" name="mobile"></td></tr>
+        <tr><td>Department</td><td><input type="text" name="department"></td></tr>
+        <tr><td>Profile picture</td><td><input type="file" name="profile_picture"></td></tr>
+        <tr><td>Password</td><td><input type="password" name="password"></td></tr>
+        <tr><td>Confirm password</td><td><input type="password" name="cpassword"></td></tr>
+        <tr><td colspan="2" align="center"><input type="submit" value="Signup" class="bg-primary"></td></tr>
+    </table>
+</form>
+{% endblock %}

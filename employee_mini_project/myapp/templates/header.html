@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>tr,td{padding:10px;}</style>
+    <title>Employee Mini Project</title>
+</head>
+<body>
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <a class="navbar-brand" href="{% url 'index' %}">Employee Portal</a>
+    </div>
+    <ul class="nav navbar-nav">
+      <li><a href="{% url 'index' %}">Home</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+    <ul class="nav navbar-nav navbar-right">
+      {% if request.session.email %}
+      <li><a href="{% url 'change-password' %}"><span class="glyphicon glyphicon-edit"></span> Change Password</a></li>
+      <li><a href="{% url 'logout' %}"><span class="glyphicon glyphicon-log-out"></span> Logout({{request.session.ename}})</a></li>
+      <li><a href="{% url 'profile' %}"><img src="{{request.session.profile_picture}}" style="width:50px; height:50px; border-radius:50%; margin-top:8px;"></a></li>
+      {% else %}
+      <li><a href="{% url 'signup' %}"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
+      <li><a href="{% url 'login' %}"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>

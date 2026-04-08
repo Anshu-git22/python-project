@@ -1,0 +1,19 @@
+{% extends 'header.html' %}
+{% block content %}
+{% if msg %}<b style="color: blue;">{{msg}}</b>{% endif %}
+<form name="contact" method="POST" action="{% url 'contact' %}">
+    {% csrf_token %}
+    <table>
+        <tr><td>Employee name</td><td><input type="text" name="ename"></td></tr>
+        <tr><td>Email</td><td><input type="text" name="email"></td></tr>
+        <tr><td>Mobile</td><td><input type="text" name="mobile"></td></tr>
+        <tr><td>Remarks</td><td><textarea rows="4" cols="22" name="remarks"></textarea></td></tr>
+        <tr><td colspan="2" align="center"><input type="submit" value="Submit" class="bg-primary"></td></tr>
+    </table>
+</form>
+<hr><h1>Recent Contacts</h1><hr>
+{% for i in contacts %}
+    Employee Name : {{i.ename}}<br>
+    Remarks : {{i.remarks}}<br><br>
+{% endfor %}
+{% endblock %}

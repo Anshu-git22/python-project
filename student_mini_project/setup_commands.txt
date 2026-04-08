@@ -1,0 +1,14 @@
+Student Mini Project Setup
+
+1) Open terminal in project folder
+2) Run these commands
+
+python -m venv myvenv
+myvenv\Scripts\activate
+pip install django pillow
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+
+OTP email config is already kept in mysite/settings.py same as source project.
+If OTP mail does not go then check Gmail app password and less secure settings/app password issue.
